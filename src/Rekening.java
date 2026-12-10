@@ -4,7 +4,7 @@ public class Rekening {
 
     private String nomor;
     private String pemilik;
-    private int saldo;
+    protected int saldo;   // protected: bisa diakses class turunan
 
     public Rekening(String nomor, String pemilik, int saldo) {
         this.nomor = nomor;
@@ -41,7 +41,7 @@ public class Rekening {
     }
 
     // Uang diformat dengan titik pemisah ribuan: 120000 -> Rp120.000
-    private String formatRupiah(int jumlah) {
+    protected static String formatRupiah(int jumlah) {
         return "Rp" + String.format(Locale.forLanguageTag("id-ID"), "%,d", jumlah);
     }
 }
